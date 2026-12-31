@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Proyecto Fénix</title>
+<link rel="icon" type="image/svg+xml" href="/fenix/img/favicon.svg">
+<script>
+// Los PDF se entregan desde Cloudflare (30-dic-2026): la dirección antigua lleva a la nueva.
+var viejo = location.pathname.match(/^\/fenix-pdf\/(libros\/[^\/]+\.pdf)$/i);
+if (viejo) location.replace("https://fenix-libros.pages.dev/" + viejo[1]);
+</script>
+<style>:root{color-scheme:light dark}body{font:1.1rem/1.6 Georgia,serif;max-width:34rem;margin:15vh auto;padding:0 1.2rem}</style>
+</head>
+<body>
+<p>Este archivo cambió de dirección. <a href="https://talcaldeg.github.io/fenix/">Búscalo en la biblioteca de Proyecto Fénix</a>.</p>
+</body>
+</html>

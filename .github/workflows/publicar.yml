@@ -1,0 +1,45 @@
+# Publica solo los PDF de más de 25 MiB, que Cloudflare Pages no admite; los demás se entregan desde
+# fenix-libros.pages.dev (herramientas/nube.py del repo fenix) y 404.html redirige sus direcciones antiguas.
+# Aquí siguen todos los originales. GitHub Pages admite 1 GB por sitio y el 30-dic-2026 había más de 4 GB.
+name: Publicar el sitio
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  publicar:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 25
+    environment:
+      name: github-pages
+      url: ${{ steps.d.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Dejar solo los de más de 25 MiB
+        run: |
+          set -e
+          mkdir -p sitio/libros
+          cp index.html 404.html .nojekyll sitio/
+          find libros -name '*.pdf' -size +26214400c -exec cp {} sitio/libros/ \;
+          test -s sitio/404.html
+          test -n "$(ls sitio/libros)"
+          ls -l sitio/libros
+          du -sm sitio | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: sitio
+      - id: d
+        uses: actions/deploy-pages@v5

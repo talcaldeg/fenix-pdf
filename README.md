@@ -1,13 +1,11 @@
 # fenix-pdf
 
-PDF de la biblioteca [Proyecto Fénix](https://talcaldeg.github.io/fenix/), servidos en
-`https://talcaldeg.github.io/fenix-pdf/libros/<archivo>.pdf`.
+Originales de los PDF de la biblioteca [Proyecto Fénix](https://talcaldeg.github.io/fenix/).
 
-Por qué un repositorio aparte: GitHub Pages publica como máximo 1 GB por sitio y el de Fénix
-llegó a 912 MB el 4-dic-2026, con los PDF como la mitad. Aquí, como segundo sitio del mismo
-dominio, el PDF se sigue abriendo en el visor del navegador (las Releases de GitHub lo fuerzan a
-descargarse).
+Desde el 25-dic-2026 los lectores los bajan de Cloudflare Pages
+(`https://fenix-libros.pages.dev/libros/<archivo>.pdf`), porque GitHub Pages admite 1 GB por sitio y
+aquí hay más de 4. El sitio de este repositorio (`.github/workflows/publicar.yml`) publica solo los PDF
+de más de 25 MiB, que Cloudflare no admite, y redirige las direcciones antiguas de los demás.
 
-No se edita a mano: lo actualiza `herramientas/sesion.py publicar` del repo `fenix`, que copia
-los PDF nuevos o cambiados antes de subir el sitio. Cuando este sitio se acerque a 1 GB, se abre
-otro igual (`fenix-pdf-2`) y se reparte por archivo en `herramientas/pdfs.py`.
+No se edita a mano: lo actualiza `herramientas/sesion.py publicar` del repo `fenix`, que copia los PDF
+nuevos o cambiados (`herramientas/pdfs.py`) y los sube a Cloudflare (`herramientas/nube.py`).
